@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="中华中药百科 - Chinese Materia Medica Encyclopedia">
+    <title>中华中药百科 | Chinese Materia Medica Encyclopedia</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo-section">
+                <a href="#" class="logo-link" data-nav="home">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="url(#lg)"/><path d="M14 34V18c0-2 1.5-3.5 3.5-3.5 2 0 3.5 1.5 3.5 3.5v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M21 30c0 2.5-2 4.5-4.5 4.5S12 32.5 12 30s2-4.5 4.5-4.5" stroke="#fff" stroke-width="2"/><path d="M26 24c0-6 4-10 9-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M35 14c-1.5 0-2.5 1-2.5 2.5v15c0 1.5 1 2.5 2.5 2.5s2.5-1 2.5-2.5" stroke="#fff" stroke-width="2"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs></svg>
+                    </div>
+                    <div class="logo-text"><span class="logo-title">中华中药百科</span><span class="logo-subtitle">Materia Medica</span></div>
+                </a>
+            </div>
+            <nav class="main-nav" id="mainNav">
+                <a href="#" class="nav-link active" data-nav="home" data-i18n="nav_home">首页</a>
+                <a href="#" class="nav-link" data-nav="categories" data-i18n="nav_categories">分类</a>
+                <a href="#" class="nav-link" data-nav="food-therapy" data-i18n="nav_food">药食同源</a>
+                <a href="#" class="nav-link" data-nav="favorites" data-i18n="nav_favorites">收藏</a>
+                <a href="#" class="nav-link" data-nav="ai-consult" data-i18n="nav_ai">AI 咨询</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-icon" id="btnDarkMode" title="深色模式" aria-label="切换深色模式">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                </button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="zh">中</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ru">РУ</button>
+                </div>
+                <button class="btn-icon mobile-menu-btn" id="btnMobileMenu" aria-label="菜单">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+        <!-- Home Page -->
+        <section class="page page-home active" id="page-home">
+            <div class="hero">
+                <div class="hero-bg"><div class="hero-particles" id="heroParticles"></div></div>
+                <div class="hero-content">
+                    <h1 class="hero-title" data-i18n="hero_title">探索中华本草智慧</h1>
+                    <p class="hero-desc" data-i18n="hero_desc">收录数百种中药材的详细信息，传承千年中医药文化</p>
+                    <div class="search-box-large">
+                        <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="搜索中药名称、拼音、英文名...">
+                        <button class="search-btn" id="btnSearch" data-i18n="search_btn">搜索</button>
+                    </div>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><span class="stat-num" id="statCount">100</span><span class="stat-label" data-i18n="stat_herbs">种药材</span></div>
+                        <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label" data-i18n="stat_categories">个分类</span></div>
+                        <div class="stat-item"><span class="stat-num">3</span><span class="stat-label" data-i18n="stat_langs">种语言</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-container">
+                <div class="section-header"><h2 class="section-title" data-i18n="quick_categories">快速分类</h2></div>
+                <div class="categories-grid" id="categoriesGrid"></div>
+            </div>
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="hot_herbs">热门药材</h2>
+                    <a href="#" class="section-more" data-nav="categories" data-i18n="view_all">查看全部 →</a>
+                </div>
+                <div class="herbs-grid" id="hotHerbsGrid"></div>
+            </div>
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="random_herb">随机推荐</h2>
+                    <button class="btn-refresh" id="btnRandomRefresh" aria-label="换一批"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button>
+                </div>
+                <div class="herbs-grid" id="randomHerbsGrid"></div>
+            </div>
+            <div class="section-container" id="recentSection" style="display:none;">
+                <div class="section-header"><h2 class="section-title" data-i18n="recent_view">最近浏览</h2></div>
+                <div class="herbs-grid" id="recentHerbsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Categories Page -->
+        <section class="page page-categories" id="page-categories">
+            <div class="page-header"><h1 class="page-title" data-i18n="page_categories">药材分类</h1></div>
+            <div class="section-container"><div class="categories-list" id="categoriesList"></div></div>
+        </section>
+
+        <!-- Category Detail Page -->
+        <section class="page page-category-detail" id="page-category-detail">
+            <div class="page-header">
+                <button class="btn-back" data-nav="categories"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg><span data-i18n="btn_back">返回</span></button>
+                <h1 class="page-title" id="categoryDetailTitle"></h1>
+            </div>
+            <div class="section-container"><div class="herbs-grid" id="categoryHerbsGrid"></div></div>
+        </section>
+
+        <!-- Food Therapy Page -->
+        <section class="page page-food" id="page-food-therapy">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="page_food">药食同源专区</h1>
+                <p class="page-desc" data-i18n="food_desc">既是食品又是药品的中药材，安全温和，适合日常养生</p>
+            </div>
+            <div class="section-container"><div class="herbs-grid" id="foodHerbsGrid"></div></div>
+        </section>
+
+        <!-- Favorites Page -->
+        <section class="page page-favorites" id="page-favorites">
+            <div class="page-header"><h1 class="page-title" data-i18n="page_favorites">我的收藏</h1></div>
+            <div class="section-container">
+                <div class="empty-state" id="favoritesEmpty">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    <p data-i18n="no_favorites">还没有收藏任何药材</p>
+                </div>
+                <div class="herbs-grid" id="favoritesHerbsGrid"></div>
+            </div>
+        </section>
+
+        <!-- AI Consult Page -->
+        <section class="page page-ai" id="page-ai-consult">
+            <div class="page-header">
+                <h1 class="page-title" data-i18n="page_ai">AI 智能咨询</h1>
+                <p class="page-desc" data-i18n="ai_desc">根据症状检索可能相关的中药（仅供参考，不构成医疗建议）</p>
+            </div>
+            <div class="section-container">
+                <div class="ai-consult-box">
+                    <div class="ai-input-group">
+                        <input type="text" id="aiSymptomInput" class="ai-input" data-i18n-placeholder="ai_placeholder" placeholder="请输入症状，如：咳嗽、发热、失眠、头痛...">
+                        <button class="btn-ai-search" id="btnAiSearch" data-i18n="ai_search_btn">查询相关中药</button>
+                    </div>
+                    <div class="ai-symptom-tags" id="aiSymptomTags">
+                        <span class="symptom-tag" data-symptom="咳嗽">咳嗽</span>
+                        <span class="symptom-tag" data-symptom="发热">发热</span>
+                        <span class="symptom-tag" data-symptom="失眠">失眠</span>
+                        <span class="symptom-tag" data-symptom="头痛">头痛</span>
+                        <span class="symptom-tag" data-symptom="消化不良">消化不良</span>
+                        <span class="symptom-tag" data-symptom="感冒">感冒</span>
+                        <span class="symptom-tag" data-symptom="便秘">便秘</span>
+                        <span class="symptom-tag" data-symptom="关节疼痛">关节疼痛</span>
+                    </div>
+                    <div class="ai-results" id="aiResults">
+                        <div class="ai-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                            <p data-i18n="ai_placeholder_text">输入症状，AI 将为您推荐可能相关的中药</p>
+                            <p class="ai-disclaimer" data-i18n="ai_disclaimer">⚠️ 本功能仅为知识检索，不提供医疗诊断，请遵医嘱</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Herb Detail Page -->
+        <section class="page page-detail" id="page-detail">
+            <div class="detail-container" id="detailContainer"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><span class="footer-logo">🌿</span><span>中华中药百科 © 2024</span></div>
+            <p class="footer-disclaimer" data-i18n="footer_disclaimer">本站内容仅供参考，不构成医疗建议。使用中药请遵医嘱。</p>
+        </div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
